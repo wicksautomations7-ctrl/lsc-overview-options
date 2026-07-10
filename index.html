@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>LSC Ops — Choose your Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Vina+Sans&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#F4F4F2; --ink:#1F2124; --card:#FFFFFF; --lime:#A3EA3A; --lime-ink:#1F2124;
+  --hair:#E2E2DE; --muted:#6C7075; --muted-2:#9BA0A6; --red:#E15A3D; --amber:#E0A83A;
+  --radius:14px; --shadow:0 1px 2px rgba(31,33,36,.06),0 1px 3px rgba(31,33,36,.04);
+  --shadow-lift:0 14px 40px rgba(31,33,36,.14),0 4px 10px rgba(31,33,36,.06);
+  --ease:cubic-bezier(.32,.72,0,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--ground);color:var(--ink);
+  font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+::selection{background:var(--lime);color:var(--lime-ink)}
+a{color:inherit;text-decoration:none}
+.vina{font-family:'Vina Sans',sans-serif;font-weight:400;letter-spacing:.01em;line-height:.9}
+
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:clamp(28px,6vw,64px) clamp(20px,5vw,40px);flex:1;
+  display:flex;flex-direction:column}
+
+/* header */
+.top{display:flex;align-items:center;gap:13px;margin-bottom:clamp(28px,5vw,52px)}
+.top svg{height:30px;width:auto;display:block}
+.top .lock{display:flex;flex-direction:column;line-height:1.05}
+.top .nm{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.top .kk{font-size:9px;font-weight:600;letter-spacing:.22em;color:var(--muted-2);margin-top:3px}
+.top .note{margin-left:auto;display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;
+  color:#a97a1e;background:rgba(224,168,58,.11);border:1px solid rgba(224,168,58,.28);
+  padding:5px 11px;border-radius:20px}
+.top .note .cd{width:6px;height:6px;border-radius:50%;background:var(--amber);flex:0 0 6px}
+
+/* hero copy */
+.intro{max-width:56ch;margin-bottom:clamp(26px,4vw,42px)}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px;
+  display:inline-flex;align-items:center;gap:9px}
+.eyebrow .ln{width:26px;height:1.5px;background:var(--lime)}
+.intro h1{font-size:clamp(46px,8vw,78px);color:var(--ink);margin-bottom:16px}
+.intro p{font-size:clamp(15px,2vw,17px);color:var(--muted);line-height:1.6;max-width:52ch}
+.intro p b{color:var(--ink);font-weight:600}
+
+/* grid of options */
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2vw,20px)}
+.opts>*{min-width:0}
+.opt{background:var(--card);border:1px solid var(--hair);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:16px;display:flex;flex-direction:column;gap:15px;position:relative;overflow:hidden;
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease)}
+.opt:hover{transform:translateY(-4px);box-shadow:var(--shadow-lift);border-color:#d3d3ce}
+.opt:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+
+/* mini mock */
+.mock{aspect-ratio:16/9.4;border-radius:10px;border:1px solid var(--hair);overflow:hidden;display:flex;background:#fff}
+.mock .msb{width:17%;background:var(--ink);padding:6px 5px;display:flex;flex-direction:column;gap:4px}
+.mock .msb .lg{height:5px;width:70%;background:rgba(255,255,255,.85);border-radius:2px}
+.mock .msb .pill{height:8px;width:100%;background:var(--lime);border-radius:3px;margin-top:2px}
+.mock .msb .ln{height:4px;width:82%;background:rgba(255,255,255,.28);border-radius:2px}
+.mock .msb .ln.s{width:60%}
+.mock .mbody{flex:1;padding:8px;background:var(--ground);display:flex;flex-direction:column;gap:6px;min-width:0}
+.blk{background:#fff;border:1px solid #E7E7E3;border-radius:4px}
+.blk.lime{background:var(--lime);border-color:#93d92f}
+.blk.ink{background:var(--ink);border-color:#26292d}
+.blk.mut{background:#E9E9E5;border-color:#E1E1DC}
+.row{display:flex;gap:6px}
+.row>*{flex:1;min-width:0}
+.col{display:flex;flex-direction:column;gap:6px;min-width:0}
+
+/* P1 executive mock */
+.m1 .band{display:flex;gap:6px;height:34%}
+.m1 .low{display:flex;gap:6px;flex:1}
+/* P2 worklist mock */
+.m2{flex-direction:row;gap:6px}
+.m2 .left{flex:1.5;display:flex;flex-direction:column;gap:6px}
+.m2 .left .blk{height:22%}
+.m2 .left .blk:first-child{background:#fff;border-left:2px solid var(--red)}
+.m2 .right{flex:1;display:flex;flex-direction:column;gap:6px}
+/* P3 analytics mock */
+.m3 .strip{height:14%;background:#fff;border:1px solid #E7E7E3;border-radius:4px;display:flex}
+.m3 .strip i{flex:1;border-right:1px solid #EEE}
+.m3 .strip i:last-child{border-right:0}
+.m3 .grid2{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px}
+/* P4 bento mock */
+.m4{padding:8px}
+.m4 .bento{flex:1;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr 1fr;gap:5px}
+.m4 .hero{grid-column:span 2;grid-row:span 2}
+.m4 .w2{grid-column:span 2}
+
+.opt .meta{display:flex;align-items:flex-start;gap:12px}
+.opt .lchip{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:var(--ink);color:#fff;
+  font-family:'Vina Sans',sans-serif;font-size:22px;display:flex;align-items:center;justify-content:center;line-height:1;padding-top:2px}
+.opt .txt{min-width:0;flex:1}
+.opt .tt{font-size:16px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.opt .tt .tag{font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  background:#F0F0EC;border:1px solid var(--hair);padding:3px 7px;border-radius:5px}
+.opt .dd{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:5px}
+.opt .go{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--ink);margin-top:2px}
+.opt .go .ar{transition:transform .35s var(--ease)}
+.opt:hover .go .ar{transform:translateX(4px)}
+.opt:hover .go{color:#5a8f1f}
+
+/* footer */
+.foot{margin-top:clamp(30px,5vw,48px);padding-top:20px;border-top:1px solid var(--hair);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted-2)}
+.foot .sample{display:inline-flex;align-items:center;gap:7px;font-weight:500;color:var(--muted)}
+.foot .sample .cd{width:6px;height:6px;border-radius:50%;background:var(--amber);flex:0 0 6px}
+.foot b{color:var(--muted);font-weight:600}
+
+@media(max-width:680px){
+  .opts{grid-template-columns:minmax(0,1fr)}
+  .top .note{display:none}
+}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60.948 45.763" style="fill:#1F2124"><path d="M11.377,39.337v5.847H0V.7H6.165V39.337Z" transform="translate(0 -0.065)"/><path d="M14.11,38.384V30.669l6.1-2.1v9.5c0,1.206.381,1.84,1.079,1.84.825,0,1.206-.635,1.206-1.84V31.149c0-7.2-8.386-5.684-8.386-15.593V7.37C14.11,2.538,16.648,0,21.48,0s7.434,2.538,7.243,7.37v8.54l-6.092,2.112V7.7c.054-1.206-.326-1.84-1.151-1.84-.762,0-1.206.635-1.206,1.84v7.361c0,6.835,8.449,5.684,8.449,15.593v7.742c0,4.832-2.6,7.37-7.434,7.37s-7.18-2.538-7.18-7.37Z" transform="translate(-1.319 0)"/><path d="M32.84,38.384V7.37C32.84,2.538,35.378,0,40.21,0s7.37,2.538,7.18,7.37v8.549l-6,2.1L41.353,7.7c.063-1.206-.381-1.84-1.142-1.84S39,6.491,39,7.7v30.37c0,1.206.444,1.84,1.206,1.84.7,0,1.142-.635,1.142-1.84v-9.51l6.038,2.149v7.679c0,4.832-2.475,7.37-7.18,7.37s-7.37-2.538-7.37-7.37Z" transform="translate(-3.069)"/><g transform="translate(47.594 0.344)"><path d="M63.841,45.436H54.513A2.02,2.02,0,0,1,52.5,43.423V2.393A2.02,2.02,0,0,1,54.513.38h9.328a2.02,2.02,0,0,1,2.013,2.013V43.423a2.02,2.02,0,0,1-2.013,2.013Zm-9.328-44a.961.961,0,0,0-.961.961V43.423a.961.961,0,0,0,.961.961h9.328a.961.961,0,0,0,.961-.961V2.393a.961.961,0,0,0-.961-.961Z" transform="translate(-52.5 -0.38)"/></g></svg>
+      <div class="lock"><span class="nm">LSC Fitouts</span><span class="kk">OPERATIONS</span></div>
+      <span class="note"><span class="cd"></span>Preview · sample data</span>
+    </header>
+
+    <section class="intro">
+      <div class="eyebrow"><span class="ln"></span>Overview — layout options</div>
+      <h1 class="vina">Four ways to see<br>your day, Lee.</h1>
+      <p>Your Operations home, four different Overview layouts — <b>same brand, same live data, four looks.</b> Open each, pick the one that reads best for you, and we'll build it into your real app.</p>
+    </section>
+
+    <div class="opts">
+
+      <a class="opt" href="./executive/">
+        <div class="mock m1">
+          <div class="msb"><div class="lg"></div><div class="pill"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div></div>
+          <div class="mbody">
+            <div class="band"><div class="blk" style="flex:1"></div><div class="blk lime" style="flex:1"></div><div class="blk" style="flex:1"></div></div>
+            <div class="row" style="height:16%"><div class="blk mut"></div><div class="blk mut"></div><div class="blk mut"></div><div class="blk mut"></div></div>
+            <div class="low"><div class="blk" style="flex:1.3"></div><div class="blk" style="flex:1"></div></div>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="lchip">A</span>
+          <div class="txt">
+            <div class="tt">Executive <span class="tag">KPI-first</span></div>
+            <div class="dd">A big hero band of headline numbers up top, then calm charts and your compliance watchlist. The morning-coffee glance.</div>
+          </div>
+        </div>
+        <span class="go">View layout <span class="ar">→</span></span>
+      </a>
+
+      <a class="opt" href="./worklist/">
+        <div class="mock">
+          <div class="msb"><div class="lg"></div><div class="pill"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div></div>
+          <div class="mbody m2">
+            <div class="left"><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div></div>
+            <div class="right"><div class="blk" style="flex:1.4"></div><div class="blk" style="flex:1"></div></div>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="lchip">B</span>
+          <div class="txt">
+            <div class="tt">Worklist <span class="tag">Action-first</span></div>
+            <div class="dd">A live stream of what needs you — the flagged issue, overdue tasks, chasing — with a compact numbers rail beside it.</div>
+          </div>
+        </div>
+        <span class="go">View layout <span class="ar">→</span></span>
+      </a>
+
+      <a class="opt" href="./analytics/">
+        <div class="mock">
+          <div class="msb"><div class="lg"></div><div class="pill"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div></div>
+          <div class="mbody m3">
+            <div class="strip"><i></i><i></i><i></i><i></i></div>
+            <div class="grid2"><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div></div>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="lchip">C</span>
+          <div class="txt">
+            <div class="tt">Analytics <span class="tag">Board pack</span></div>
+            <div class="dd">Charts front and centre — revenue vs cost, margins, cost mix and a compliance timeline, with a per-job P&amp;L. The report view.</div>
+          </div>
+        </div>
+        <span class="go">View layout <span class="ar">→</span></span>
+      </a>
+
+      <a class="opt" href="./bento/">
+        <div class="mock">
+          <div class="msb"><div class="lg"></div><div class="pill"></div><div class="ln"></div><div class="ln s"></div><div class="ln"></div></div>
+          <div class="mbody m4">
+            <div class="bento">
+              <div class="blk ink hero"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk lime"></div>
+              <div class="blk w2"></div><div class="blk"></div><div class="blk"></div>
+            </div>
+          </div>
+        </div>
+        <div class="meta">
+          <span class="lchip">D</span>
+          <div class="txt">
+            <div class="tt">Bento <span class="tag">Modular</span></div>
+            <div class="dd">The whole operation as one tiled mosaic — a bold margin tile anchors mixed-size cards for jobs, cost, compliance and activity.</div>
+          </div>
+        </div>
+        <span class="go">View layout <span class="ar">→</span></span>
+      </a>
+
+    </div>
+
+    <footer class="foot">
+      <span class="sample"><span class="cd"></span>All figures are illustrative sample data — not actual client records.</span>
+      <span>LSC Fitouts × True Voice AI · preview · sample data · <b>AUD</b></span>
+    </footer>
+  </div>
+</body>
+</html>

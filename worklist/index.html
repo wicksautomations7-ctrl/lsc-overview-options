@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>LSC Ops — Overview · Worklist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Vina+Sans&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   LSC FITOUTS OPERATIONS — shared design system (identical across P1–P4)
+   Ground #F4F4F2 · charcoal #1F2124 · white cards r14 · lime #A3EA3A spotlight
+   Inter everywhere · Vina Sans display titles only
+   ============================================================ */
+:root{
+  --ground:#F4F4F2;
+  --ink:#1F2124;
+  --sidebar:#1F2124;
+  --sidebar-hover:#2A2D31;
+  --card:#FFFFFF;
+  --lime:#A3EA3A;
+  --lime-ink:#1F2124;
+  --hair:#E2E2DE;
+  --muted:#6C7075;
+  --muted-2:#9BA0A6;
+  --red:#E15A3D;
+  --amber:#E0A83A;
+  --green:#5A9E4B;
+  --radius:14px;
+  --radius-sm:10px;
+  --shadow:0 1px 2px rgba(31,33,36,.06), 0 1px 3px rgba(31,33,36,.04);
+  --shadow-lift:0 6px 20px rgba(31,33,36,.10), 0 2px 6px rgba(31,33,36,.06);
+  --ease:cubic-bezier(.32,.72,0,1);
+  --sb-w:248px;
+  --pad:32px;
+  --tint-red:rgba(225,90,61,.09);
+  --tint-amber:rgba(224,168,58,.11);
+  --tint-green:rgba(90,158,75,.10);
+  --tint-lime:rgba(163,234,58,.16);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--ground);
+  color:var(--ink);
+  font-size:14px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  font-feature-settings:"tnum" 1,"cv01" 1;
+}
+::selection{background:var(--lime);color:var(--lime-ink)}
+a{color:inherit;text-decoration:none}
+.tnum{font-variant-numeric:tabular-nums}
+.vina{font-family:'Vina Sans',sans-serif;font-weight:400;letter-spacing:.01em;line-height:.92}
+
+/* ---------- APP SHELL ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+.app{display:flex;min-height:100vh;min-height:100dvh;max-width:100%}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar{
+  width:var(--sb-w);flex:0 0 var(--sb-w);
+  background:var(--sidebar);color:#fff;
+  display:flex;flex-direction:column;
+  position:sticky;top:0;height:100vh;height:100dvh;
+  padding:24px 16px 18px;
+}
+.brand{display:flex;align-items:center;gap:12px;padding:6px 8px 0}
+.brand svg{height:30px;width:auto;filter:brightness(0) invert(1);display:block}
+.brand-txt{display:flex;flex-direction:column;line-height:1.05}
+.brand-name{font-size:15px;font-weight:700;letter-spacing:-.01em;color:#fff}
+.brand-kick{font-size:9px;font-weight:600;letter-spacing:.22em;color:var(--muted-2);margin-top:3px}
+.brand-tag{margin:14px 8px 0;font-size:11px;color:var(--muted-2);font-weight:400}
+.brand-tag b{color:var(--lime);font-weight:600}
+.nav{margin-top:26px;display:flex;flex-direction:column;gap:2px;flex:1}
+.nav-lbl{font-size:9px;font-weight:600;letter-spacing:.18em;color:#5f6469;padding:4px 12px 8px;margin-top:12px}
+.nav-lbl:first-child{margin-top:0}
+.nav a{
+  display:flex;align-items:center;gap:11px;
+  padding:9px 12px;border-radius:9px;
+  font-size:13.5px;font-weight:500;color:var(--muted-2);
+  transition:background .35s var(--ease),color .35s var(--ease);
+  position:relative;
+}
+.nav a .ic{width:17px;height:17px;flex:0 0 17px;stroke:currentColor;stroke-width:1.6;fill:none;opacity:.9}
+.nav a:hover{background:var(--sidebar-hover);color:#fff}
+.nav a.on{background:var(--lime);color:var(--lime-ink);font-weight:600}
+.nav a.on .ic{opacity:1;stroke-width:1.9}
+.nav a .badge{margin-left:auto;font-size:10.5px;font-weight:700;line-height:1;
+  padding:3px 7px;border-radius:20px;background:var(--red);color:#fff}
+.nav a.on .badge{background:rgba(31,33,36,.14);color:var(--lime-ink)}
+.sb-foot{padding:14px 12px 2px;border-top:1px solid #2E3135;margin-top:8px;
+  display:flex;align-items:center;gap:10px}
+.sb-foot .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);flex:0 0 7px;
+  box-shadow:0 0 0 3px rgba(163,234,58,.18)}
+.sb-foot .who{font-size:11.5px;color:var(--muted-2);line-height:1.3}
+.sb-foot .who b{color:#fff;font-weight:600;display:block;font-size:12.5px}
+
+/* ---------- MOBILE TOP BAR (hidden desktop) ---------- */
+.topbar{display:none}
+
+/* ---------- MAIN ---------- */
+.main{flex:1;min-width:0;padding:var(--pad);max-width:1520px}
+.page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:26px}
+.ph-l{min-width:0}
+.eyebrow{font-size:10.5px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+.h-title{font-size:clamp(38px,5vw,58px);color:var(--ink)}
+.h-sub{font-size:14px;color:var(--muted);margin-top:6px;max-width:60ch}
+.ph-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+
+/* chips / pills */
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;
+  padding:5px 11px;border-radius:20px;line-height:1;white-space:nowrap}
+.chip .cd{width:6px;height:6px;border-radius:50%;flex:0 0 6px}
+.chip.on-track{background:var(--tint-green);color:#3f7a33}
+.chip.on-track .cd{background:var(--green)}
+.chip.red{background:var(--tint-red);color:#b8442b}
+.chip.red .cd{background:var(--red)}
+.chip.amber{background:var(--tint-amber);color:#a97a1e}
+.chip.amber .cd{background:var(--amber)}
+.chip.lime{background:var(--lime);color:var(--lime-ink)}
+.chip.ghost{background:var(--card);color:var(--muted);border:1px solid var(--hair)}
+.chip.ink{background:var(--ink);color:#fff}
+.pill-sm{font-size:10.5px;font-weight:600;padding:3px 8px;border-radius:6px;line-height:1.2;letter-spacing:.02em}
+.pill-red{background:var(--tint-red);color:#b8442b}
+.pill-amber{background:var(--tint-amber);color:#a97a1e}
+.pill-green{background:var(--tint-green);color:#3f7a33}
+.pill-ink{background:rgba(31,33,36,.06);color:var(--ink)}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--hair);border-radius:var(--radius);box-shadow:var(--shadow)}
+.card-p{padding:20px 22px}
+.card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.card-h h3{font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--ink)}
+.card-h .sub{font-size:11.5px;color:var(--muted);font-weight:500}
+.link-sm{font-size:11.5px;font-weight:600;color:var(--muted);display:inline-flex;align-items:center;gap:4px;
+  transition:color .3s var(--ease)}
+.link-sm:hover{color:var(--ink)}
+
+/* stat card (KPI) */
+.stat{background:var(--card);border:1px solid var(--hair);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:18px 20px 17px;display:flex;flex-direction:column;gap:10px;min-width:0;
+  transition:transform .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease)}
+.stat:hover{transform:translateY(-2px);box-shadow:var(--shadow-lift);border-color:#d6d6d2}
+.stat .k-lbl{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.stat .k-val{font-size:34px;font-weight:600;letter-spacing:-.02em;color:var(--ink);line-height:1;font-variant-numeric:tabular-nums}
+.stat .k-val small{font-size:16px;font-weight:600;color:var(--muted-2);letter-spacing:0}
+.stat .k-foot{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--muted);font-weight:500;margin-top:auto}
+.stat.spot{background:var(--lime);border-color:#93d92f}
+.stat.spot .k-lbl,.stat.spot .k-foot{color:#33471a}
+.stat.spot .k-val{color:var(--lime-ink)}
+.stat.spot .k-val small{color:#3c5220}
+.stat.alarm .k-val{color:var(--red)}
+.delta{display:inline-flex;align-items:center;gap:3px;font-weight:600}
+.delta.up{color:#3f7a33}.delta.down{color:#b8442b}
+.delta svg{width:12px;height:12px}
+
+/* progress */
+.bar{height:6px;border-radius:6px;background:#EFEFEC;overflow:hidden}
+.bar>i{display:block;height:100%;border-radius:6px;background:var(--ink)}
+.bar>i.lime{background:var(--lime)}
+.bar>i.amber{background:var(--amber)}
+.bar>i.red{background:var(--red)}
+
+/* generic rows/list */
+.rows{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--hair)}
+.row:first-child{border-top:0}
+.dot-lg{width:9px;height:9px;border-radius:50%;flex:0 0 9px}
+.dot-red{background:var(--red)}.dot-amber{background:var(--amber)}.dot-green{background:var(--green)}.dot-ink{background:var(--ink)}
+.mono-code{font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+  text-align:right;padding:0 0 12px;border-bottom:1px solid var(--hair)}
+.tbl th:first-child{text-align:left}
+.tbl td{padding:13px 0;border-bottom:1px solid var(--hair);text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tbl td:first-child{text-align:left}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .jt{font-weight:600}
+.tbl .jc{font-size:11px;color:var(--muted);font-weight:500;margin-top:2px}
+
+/* segmented control */
+.seg{display:inline-flex;background:#EEEEEA;border:1px solid var(--hair);border-radius:10px;padding:3px;gap:2px}
+.seg button{font:inherit;font-size:12px;font-weight:600;color:var(--muted);background:transparent;border:0;
+  padding:6px 13px;border-radius:7px;cursor:pointer;transition:all .3s var(--ease)}
+.seg button:hover{color:var(--ink)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(31,33,36,.10)}
+
+/* footer */
+.foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--hair);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  font-size:11.5px;color:var(--muted-2)}
+.foot .sample{display:inline-flex;align-items:center;gap:7px;font-weight:500;color:var(--muted)}
+.foot .sample .cd{width:6px;height:6px;border-radius:50%;background:var(--amber);flex:0 0 6px}
+.foot b{color:var(--muted);font-weight:600}
+
+/* sample-data banner (top of main) */
+.sample-note{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;
+  color:#a97a1e;background:var(--tint-amber);border:1px solid rgba(224,168,58,.28);
+  padding:5px 11px;border-radius:20px;letter-spacing:.01em}
+.sample-note .cd{width:6px;height:6px;border-radius:50%;background:var(--amber);flex:0 0 6px}
+
+/* layout chip near logo */
+.layout-chip{margin-left:auto;font-size:9.5px;font-weight:700;letter-spacing:.08em;
+  padding:4px 8px;border-radius:6px;background:rgba(163,234,58,.16);color:var(--lime);line-height:1;
+  border:1px solid rgba(163,234,58,.22)}
+
+/* scrim for mobile nav */
+.scrim{display:none}
+
+/* utility grids */
+.grid{display:grid;gap:16px}
+
+/* fade-in on load */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.rise{animation:rise .6s var(--ease) both}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1100px){
+  :root{--pad:24px}
+  .h-title{font-size:clamp(34px,7vw,46px)}
+}
+@media(max-width:860px){
+  .app{flex-direction:column}
+  .sidebar{
+    position:fixed;left:0;top:0;bottom:0;z-index:60;width:270px;flex-basis:270px;height:100dvh;
+    transform:translateX(-100%);transition:transform .42s var(--ease);
+    box-shadow:0 0 40px rgba(0,0,0,.3)}
+  body.nav-open .sidebar{transform:none}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(20,21,23,.5);z-index:55;
+    opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
+  body.nav-open .scrim{opacity:1;pointer-events:auto}
+  .topbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:40;
+    background:var(--sidebar);color:#fff;padding:12px 16px}
+  .topbar svg.logo{height:26px;filter:brightness(0) invert(1)}
+  .topbar .tb-name{font-size:14px;font-weight:700;color:#fff}
+  .topbar .tb-kick{font-size:8.5px;font-weight:600;letter-spacing:.2em;color:var(--muted-2)}
+  .topbar .tb-chip{margin-left:auto;font-size:9px;font-weight:700;letter-spacing:.08em;
+    padding:4px 8px;border-radius:6px;background:rgba(163,234,58,.16);color:var(--lime)}
+  .hamb{width:38px;height:38px;border-radius:9px;border:1px solid #33363a;background:transparent;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;flex:0 0 38px}
+  .hamb i{display:block;width:17px;height:1.8px;background:#fff;border-radius:2px;transition:transform .35s var(--ease),opacity .2s}
+  body.nav-open .hamb i:nth-child(1){transform:translateY(5.8px) rotate(45deg)}
+  body.nav-open .hamb i:nth-child(2){opacity:0}
+  body.nav-open .hamb i:nth-child(3){transform:translateY(-5.8px) rotate(-45deg)}
+  .main{padding:20px 16px 28px;max-width:100%}
+  .page-head{margin-bottom:20px}
+  .stat .k-val{font-size:30px}
+}
+@media(max-width:560px){
+  .h-sub{display:none}
+  .foot{flex-direction:column;align-items:flex-start;gap:8px}
+}
+@media(max-width:440px){
+  .stat,.card{min-width:0}
+  .stat .k-val{font-size:28px;overflow-wrap:break-word}
+  .page-head{gap:14px}
+  .ph-r{width:100%}
+  .sample-note{white-space:normal}
+}
+</style>
+
+<style>
+/* ===== Layout P2 — Worklist (operational, action-first) ===== */
+.p2-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:16px;align-items:start}
+.p2-grid>*{min-width:0}
+.wl-col{display:flex;flex-direction:column}
+.wl-head{display:flex;align-items:center;gap:10px;margin:22px 2px 12px}
+.wl-head:first-child{margin-top:2px}
+.wl-head .t{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.wl-head .ln{flex:1;height:1px;background:var(--hair)}
+.wl-head .c{font-size:11px;font-weight:600;color:var(--muted-2)}
+
+.wl-item{background:var(--card);border:1px solid var(--hair);border-radius:var(--radius);box-shadow:var(--shadow);
+  padding:16px 18px;display:flex;gap:14px;align-items:flex-start;margin-bottom:10px;position:relative;
+  border-left:3px solid var(--hair);
+  transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s var(--ease)}
+.wl-item:hover{transform:translateX(2px);box-shadow:var(--shadow-lift);border-left-color:var(--muted-2)}
+.wl-item.crit{border-left-color:var(--red)}
+.wl-item.crit:hover{border-left-color:var(--red)}
+.wl-item.warn{border-left-color:var(--amber)}
+.wl-item.money{border-left-color:var(--ink)}
+.wl-ic{width:34px;height:34px;border-radius:9px;flex:0 0 34px;display:flex;align-items:center;justify-content:center;
+  background:#F4F4F2;border:1px solid var(--hair)}
+.wl-ic svg{width:17px;height:17px;stroke-width:1.7;fill:none}
+.wl-ic.crit{background:var(--tint-red);border-color:rgba(225,90,61,.25)}
+.wl-ic.crit svg{stroke:var(--red)}
+.wl-ic.warn{background:var(--tint-amber);border-color:rgba(224,168,58,.28)}
+.wl-ic.warn svg{stroke:#c68a1a}
+.wl-ic.money{background:var(--ink)}
+.wl-ic.money svg{stroke:#fff}
+.wl-ic.dflt svg{stroke:var(--muted)}
+.wl-bd{min-width:0;flex:1}
+.wl-top{display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap}
+.wl-code{font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--muted-2)}
+.wl-ttl{font-size:14px;font-weight:600;color:var(--ink);line-height:1.35}
+.wl-desc{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:3px}
+.wl-act{margin-top:10px;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink)}
+.wl-act .arw{color:var(--muted-2)}
+.wl-right{margin-left:auto;text-align:right;flex:0 0 auto;padding-left:10px;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.wl-amt{font-size:19px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1}
+.wl-check{width:19px;height:19px;border-radius:6px;border:1.7px solid var(--hair);flex:0 0 19px;margin-top:2px;
+  cursor:pointer;transition:border-color .3s var(--ease)}
+.wl-check:hover{border-color:var(--muted)}
+
+/* activity feed rows (lighter, inside a card) */
+.wl-feedcard{background:var(--card);border:1px solid var(--hair);border-radius:var(--radius);box-shadow:var(--shadow);padding:6px 18px}
+.wl-feed .fi{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--hair)}
+.wl-feed .fi:first-child{border-top:0}
+.wl-feed .fi .mk{width:7px;height:7px;border-radius:50%;background:var(--muted-2);margin-top:5px;flex:0 0 7px}
+.wl-feed .fi .mk.lime{background:var(--lime)}
+.wl-feed .fi .tx{font-size:13px;font-weight:500;line-height:1.4}
+.wl-feed .fi .cx{font-size:11px;color:var(--muted);margin-top:2px}
+.wl-feed .fi .tm{margin-left:auto;font-size:11px;color:var(--muted-2);white-space:nowrap;padding-left:8px}
+
+/* right rail */
+.rail-col{display:flex;flex-direction:column;gap:16px;position:sticky;top:24px}
+.rail .ri{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid var(--hair)}
+.rail .ri:first-child{border-top:0}
+.rail .rl{font-size:12.5px;color:var(--muted);font-weight:500}
+.rail .rv{font-size:19px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap}
+.rail .rv small{font-size:12px;font-weight:600;color:var(--muted-2)}
+.rail .rv.red{color:var(--red)}
+.rail .rv.warn{color:#c68a1a}
+.rail .rv-lime{background:var(--lime);color:var(--lime-ink);font-weight:700;font-size:14px;padding:4px 9px;border-radius:7px;
+  font-variant-numeric:tabular-nums;line-height:1}
+.cmp .row{padding:10px 0}
+.cmp .tr{font-weight:600;font-size:12.5px}
+.cmp .nt{font-size:11px;color:var(--muted);margin-top:1px}
+.cmp .days{margin-left:auto;text-align:right;flex:0 0 auto;padding-left:10px}
+.cmp .days .n{font-size:14px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.cmp .days .n.red{color:var(--red)}.cmp .days .n.amber{color:var(--amber)}
+.cmp .days .u{font-size:9px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted-2)}
+.cmp-foot{margin-top:14px;padding-top:13px;border-top:1px solid var(--hair);display:flex;align-items:center;gap:8px;
+  font-size:11.5px;color:var(--muted);font-weight:500}
+@media(max-width:960px){
+  .p2-grid{grid-template-columns:minmax(0,1fr)}
+  .rail-col{position:static}
+}
+</style>
+</head>
+<body>
+    <div class="scrim" data-close></div>
+    <header class="topbar">
+      <button class="hamb" id="hamb" aria-label="Menu"><i></i><i></i><i></i></button>
+      <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60.948 45.763"><path d="M11.377,39.337v5.847H0V.7H6.165V39.337Z" transform="translate(0 -0.065)"/><path d="M14.11,38.384V30.669l6.1-2.1v9.5c0,1.206.381,1.84,1.079,1.84.825,0,1.206-.635,1.206-1.84V31.149c0-7.2-8.386-5.684-8.386-15.593V7.37C14.11,2.538,16.648,0,21.48,0s7.434,2.538,7.243,7.37v8.54l-6.092,2.112V7.7c.054-1.206-.326-1.84-1.151-1.84-.762,0-1.206.635-1.206,1.84v7.361c0,6.835,8.449,5.684,8.449,15.593v7.742c0,4.832-2.6,7.37-7.434,7.37s-7.18-2.538-7.18-7.37Z" transform="translate(-1.319 0)"/><path d="M32.84,38.384V7.37C32.84,2.538,35.378,0,40.21,0s7.37,2.538,7.18,7.37v8.549l-6,2.1L41.353,7.7c.063-1.206-.381-1.84-1.142-1.84S39,6.491,39,7.7v30.37c0,1.206.444,1.84,1.206,1.84.7,0,1.142-.635,1.142-1.84v-9.51l6.038,2.149v7.679c0,4.832-2.475,7.37-7.18,7.37s-7.37-2.538-7.37-7.37Z" transform="translate(-3.069)"/><g transform="translate(47.594 0.344)"><g transform="translate(3.499 4.306)"><path d="M56.48,40.13h1.043v3.454h1.614V40.311h1.043v3.273h2.81v1.287H56.48Z" transform="translate(-56.371 -8.401)"/><path d="M62.989,39.357H56.48V38.07h6.509Z" transform="translate(-56.371 -8.208)"/><path d="M57.523,36.834H56.48V31.54h1.043v2.013h5.467V34.84H57.523v2Z" transform="translate(-56.371 -7.598)"/><path d="M61.1,24.717a2.963,2.963,0,0,1,1.07.644,2.887,2.887,0,0,1,.689,1.006,3.652,3.652,0,0,1,0,2.629A2.887,2.887,0,0,1,62.171,30a3.1,3.1,0,0,1-1.07.644,4.3,4.3,0,0,1-2.756,0A2.851,2.851,0,0,1,57.285,30,2.991,2.991,0,0,1,56.6,29a3.652,3.652,0,0,1,0-2.629,2.991,2.991,0,0,1,.68-1.006,3.055,3.055,0,0,1,1.061-.644,4.3,4.3,0,0,1,2.756,0Zm-.363,4.678a2.365,2.365,0,0,0,.734-.4,1.774,1.774,0,0,0,.453-.589,1.741,1.741,0,0,0,0-1.432,1.587,1.587,0,0,0-.453-.589,2.365,2.365,0,0,0-.734-.4,3.155,3.155,0,0,0-1.015-.145,3.1,3.1,0,0,0-1.006.145,2.365,2.365,0,0,0-.734.4,1.774,1.774,0,0,0-.453.589,1.741,1.741,0,0,0,0,1.432,1.587,1.587,0,0,0,.453.589,2.364,2.364,0,0,0,.734.4,3.1,3.1,0,0,0,1.006.145A3.155,3.155,0,0,0,60.739,29.394Z" transform="translate(-56.36 -6.939)"/><path d="M60.242,21.767a4.885,4.885,0,0,0,.771-.054,1.573,1.573,0,0,0,.58-.209.908.908,0,0,0,.363-.435,1.8,1.8,0,0,0,.127-.725,1.748,1.748,0,0,0-.127-.716.985.985,0,0,0-.363-.426,1.567,1.567,0,0,0-.58-.2,4.885,4.885,0,0,0-.771-.054H56.48V17.66h3.753a5.3,5.3,0,0,1,1.36.154,2.047,2.047,0,0,1,.888.48,1.737,1.737,0,0,1,.48.834,4.82,4.82,0,0,1,.145,1.224,4.4,4.4,0,0,1-.145,1.224,2.037,2.037,0,0,1-.48.843,2.1,2.1,0,0,1-.888.49,5.2,5.2,0,0,1-1.36.154H56.48V21.776h3.762Z" transform="translate(-56.371 -6.301)"/><path d="M57.523,16.534H56.48V11.24h1.043v2.013h5.467V14.54H57.523v2Z" transform="translate(-56.371 -5.701)"/><path d="M59.9,9.182a2.19,2.19,0,0,1-.372.616,1.921,1.921,0,0,1-.544.426,1.6,1.6,0,0,1-.743.154,1.539,1.539,0,0,1-.852-.236,1.952,1.952,0,0,1-.58-.607,2.989,2.989,0,0,1-.344-.834,3.559,3.559,0,0,1-.109-.916,2.989,2.989,0,0,1,.145-.952,2.935,2.935,0,0,1,.408-.807,2.019,2.019,0,0,1,.644-.562A1.892,1.892,0,0,1,58.4,5.23V6.472a1.082,1.082,0,0,0-.48.172,1.206,1.206,0,0,0-.317.326,1.275,1.275,0,0,0-.172.426,2,2,0,0,0-.045.462,2.561,2.561,0,0,0,.045.453,1.543,1.543,0,0,0,.136.408.721.721,0,0,0,.254.29.641.641,0,0,0,.372.109.626.626,0,0,0,.535-.254A1.529,1.529,0,0,0,59,8.212l.154-.852a6.839,6.839,0,0,1,.2-.8,2.5,2.5,0,0,1,.344-.716,1.809,1.809,0,0,1,.562-.517,1.867,1.867,0,0,1,1.732.027,2.181,2.181,0,0,1,.626.6,2.541,2.541,0,0,1,.372.843,3.821,3.821,0,0,1,.118.961,3.71,3.71,0,0,1-.154,1.088A2.645,2.645,0,0,1,62.5,9.7a2.162,2.162,0,0,1-.707.571,2.642,2.642,0,0,1-.943.263V9.291a1.605,1.605,0,0,0,.6-.2,1.2,1.2,0,0,0,.381-.354,1.278,1.278,0,0,0,.2-.471,2.724,2.724,0,0,0,.054-.553,2.547,2.547,0,0,0-.045-.444,1.689,1.689,0,0,0-.145-.426.948.948,0,0,0-.281-.317.744.744,0,0,0-.435-.118.642.642,0,0,0-.354.091.847.847,0,0,0-.254.254,1.471,1.471,0,0,0-.172.381,3.416,3.416,0,0,0-.109.48l-.154.825a4.025,4.025,0,0,1-.227.752Z" transform="translate(-56.36 -5.13)"/></g><path d="M63.841,45.436H54.513A2.02,2.02,0,0,1,52.5,43.423V2.393A2.02,2.02,0,0,1,54.513.38h9.328a2.02,2.02,0,0,1,2.013,2.013V43.423a2.02,2.02,0,0,1-2.013,2.013Zm-9.328-44a.961.961,0,0,0-.961.961V43.423a.961.961,0,0,0,.961.961h9.328a.961.961,0,0,0,.961-.961V2.393a.961.961,0,0,0-.961-.961Z" transform="translate(-52.5 -0.38)"/></g></svg>
+      <div style="display:flex;flex-direction:column;line-height:1.1">
+        <span class="tb-name">LSC Fitouts</span>
+        <span class="tb-kick">OVERVIEW · WORKLIST</span>
+      </div>
+      <span class="tb-chip">Layout B</span>
+    </header>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60.948 45.763"><path d="M11.377,39.337v5.847H0V.7H6.165V39.337Z" transform="translate(0 -0.065)"/><path d="M14.11,38.384V30.669l6.1-2.1v9.5c0,1.206.381,1.84,1.079,1.84.825,0,1.206-.635,1.206-1.84V31.149c0-7.2-8.386-5.684-8.386-15.593V7.37C14.11,2.538,16.648,0,21.48,0s7.434,2.538,7.243,7.37v8.54l-6.092,2.112V7.7c.054-1.206-.326-1.84-1.151-1.84-.762,0-1.206.635-1.206,1.84v7.361c0,6.835,8.449,5.684,8.449,15.593v7.742c0,4.832-2.6,7.37-7.434,7.37s-7.18-2.538-7.18-7.37Z" transform="translate(-1.319 0)"/><path d="M32.84,38.384V7.37C32.84,2.538,35.378,0,40.21,0s7.37,2.538,7.18,7.37v8.549l-6,2.1L41.353,7.7c.063-1.206-.381-1.84-1.142-1.84S39,6.491,39,7.7v30.37c0,1.206.444,1.84,1.206,1.84.7,0,1.142-.635,1.142-1.84v-9.51l6.038,2.149v7.679c0,4.832-2.475,7.37-7.18,7.37s-7.37-2.538-7.37-7.37Z" transform="translate(-3.069)"/><g transform="translate(47.594 0.344)"><g transform="translate(3.499 4.306)"><path d="M56.48,40.13h1.043v3.454h1.614V40.311h1.043v3.273h2.81v1.287H56.48Z" transform="translate(-56.371 -8.401)"/><path d="M62.989,39.357H56.48V38.07h6.509Z" transform="translate(-56.371 -8.208)"/><path d="M57.523,36.834H56.48V31.54h1.043v2.013h5.467V34.84H57.523v2Z" transform="translate(-56.371 -7.598)"/><path d="M61.1,24.717a2.963,2.963,0,0,1,1.07.644,2.887,2.887,0,0,1,.689,1.006,3.652,3.652,0,0,1,0,2.629A2.887,2.887,0,0,1,62.171,30a3.1,3.1,0,0,1-1.07.644,4.3,4.3,0,0,1-2.756,0A2.851,2.851,0,0,1,57.285,30,2.991,2.991,0,0,1,56.6,29a3.652,3.652,0,0,1,0-2.629,2.991,2.991,0,0,1,.68-1.006,3.055,3.055,0,0,1,1.061-.644,4.3,4.3,0,0,1,2.756,0Zm-.363,4.678a2.365,2.365,0,0,0,.734-.4,1.774,1.774,0,0,0,.453-.589,1.741,1.741,0,0,0,0-1.432,1.587,1.587,0,0,0-.453-.589,2.365,2.365,0,0,0-.734-.4,3.155,3.155,0,0,0-1.015-.145,3.1,3.1,0,0,0-1.006.145,2.365,2.365,0,0,0-.734.4,1.774,1.774,0,0,0-.453.589,1.741,1.741,0,0,0,0,1.432,1.587,1.587,0,0,0,.453.589,2.364,2.364,0,0,0,.734.4,3.1,3.1,0,0,0,1.006.145A3.155,3.155,0,0,0,60.739,29.394Z" transform="translate(-56.36 -6.939)"/><path d="M60.242,21.767a4.885,4.885,0,0,0,.771-.054,1.573,1.573,0,0,0,.58-.209.908.908,0,0,0,.363-.435,1.8,1.8,0,0,0,.127-.725,1.748,1.748,0,0,0-.127-.716.985.985,0,0,0-.363-.426,1.567,1.567,0,0,0-.58-.2,4.885,4.885,0,0,0-.771-.054H56.48V17.66h3.753a5.3,5.3,0,0,1,1.36.154,2.047,2.047,0,0,1,.888.48,1.737,1.737,0,0,1,.48.834,4.82,4.82,0,0,1,.145,1.224,4.4,4.4,0,0,1-.145,1.224,2.037,2.037,0,0,1-.48.843,2.1,2.1,0,0,1-.888.49,5.2,5.2,0,0,1-1.36.154H56.48V21.776h3.762Z" transform="translate(-56.371 -6.301)"/><path d="M57.523,16.534H56.48V11.24h1.043v2.013h5.467V14.54H57.523v2Z" transform="translate(-56.371 -5.701)"/><path d="M59.9,9.182a2.19,2.19,0,0,1-.372.616,1.921,1.921,0,0,1-.544.426,1.6,1.6,0,0,1-.743.154,1.539,1.539,0,0,1-.852-.236,1.952,1.952,0,0,1-.58-.607,2.989,2.989,0,0,1-.344-.834,3.559,3.559,0,0,1-.109-.916,2.989,2.989,0,0,1,.145-.952,2.935,2.935,0,0,1,.408-.807,2.019,2.019,0,0,1,.644-.562A1.892,1.892,0,0,1,58.4,5.23V6.472a1.082,1.082,0,0,0-.48.172,1.206,1.206,0,0,0-.317.326,1.275,1.275,0,0,0-.172.426,2,2,0,0,0-.045.462,2.561,2.561,0,0,0,.045.453,1.543,1.543,0,0,0,.136.408.721.721,0,0,0,.254.29.641.641,0,0,0,.372.109.626.626,0,0,0,.535-.254A1.529,1.529,0,0,0,59,8.212l.154-.852a6.839,6.839,0,0,1,.2-.8,2.5,2.5,0,0,1,.344-.716,1.809,1.809,0,0,1,.562-.517,1.867,1.867,0,0,1,1.732.027,2.181,2.181,0,0,1,.626.6,2.541,2.541,0,0,1,.372.843,3.821,3.821,0,0,1,.118.961,3.71,3.71,0,0,1-.154,1.088A2.645,2.645,0,0,1,62.5,9.7a2.162,2.162,0,0,1-.707.571,2.642,2.642,0,0,1-.943.263V9.291a1.605,1.605,0,0,0,.6-.2,1.2,1.2,0,0,0,.381-.354,1.278,1.278,0,0,0,.2-.471,2.724,2.724,0,0,0,.054-.553,2.547,2.547,0,0,0-.045-.444,1.689,1.689,0,0,0-.145-.426.948.948,0,0,0-.281-.317.744.744,0,0,0-.435-.118.642.642,0,0,0-.354.091.847.847,0,0,0-.254.254,1.471,1.471,0,0,0-.172.381,3.416,3.416,0,0,0-.109.48l-.154.825a4.025,4.025,0,0,1-.227.752Z" transform="translate(-56.36 -5.13)"/></g><path d="M63.841,45.436H54.513A2.02,2.02,0,0,1,52.5,43.423V2.393A2.02,2.02,0,0,1,54.513.38h9.328a2.02,2.02,0,0,1,2.013,2.013V43.423a2.02,2.02,0,0,1-2.013,2.013Zm-9.328-44a.961.961,0,0,0-.961.961V43.423a.961.961,0,0,0,.961.961h9.328a.961.961,0,0,0,.961-.961V2.393a.961.961,0,0,0-.961-.961Z" transform="translate(-52.5 -0.38)"/></g></svg>
+        <div class="brand-txt">
+          <span class="brand-name">LSC Fitouts</span>
+          <span class="brand-kick">OPERATIONS</span>
+        </div>
+        <span class="layout-chip">Layout B</span>
+      </div>
+      <div class="brand-tag">Refit. <b>Uplift.</b></div>
+      <nav class="nav">
+        <div class="nav-lbl">Workspace</div>
+        <a href="#" class="nav-lnk on"><svg class="ic" viewBox="0 0 24 24"><path d="M3 9.5 12 3l9 6.5"/><path d="M5 8.5V21h14V8.5"/><path d="M9 21v-6h6v6"/></svg><span>Overview</span></a>
+        <a href="#" class="nav-lnk"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg><span>Jobs</span></a>
+        <div class="nav-lbl">Delivery</div>
+        <a href="#" class="nav-lnk"><svg class="ic" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 6.5a3 3 0 0 1 0 5"/><path d="M18.5 20a5.5 5.5 0 0 0-3-4.9"/></svg><span>Subbies</span><span class="badge">3</span></a>
+        <a href="#" class="nav-lnk"><svg class="ic" viewBox="0 0 24 24"><path d="M14 3v5h5"/><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M9 13h6M9 17h4"/></svg><span>Quotes</span></a>
+        <a href="#" class="nav-lnk"><svg class="ic" viewBox="0 0 24 24"><path d="M12 15a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/><path d="M9 14.5 8 21l4-2 4 2-1-6.5"/></svg><span>Certificates</span></a>
+        <a href="#" class="nav-lnk"><svg class="ic" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l3-4 3 3 4-6"/></svg><span>Financials</span></a>
+        <a href="#" class="nav-lnk"><svg class="ic" viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Site Updates</span></a>
+        <div class="nav-lbl">Track</div>
+        <a href="#" class="nav-lnk"><svg class="ic" viewBox="0 0 24 24"><path d="M9 11l2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg><span>Tasks</span><span class="badge">2</span></a>
+        <a href="#" class="nav-lnk"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12h4l2 6 4-14 2 8h6"/></svg><span>Activity</span></a>
+      </nav>
+      <div class="sb-foot">
+        <span class="dot"></span>
+        <div class="who"><b>Lee</b>LSC Fitouts · Director</div>
+      </div>
+    </aside>
+    <main class="main">
+
+      <div class="page-head rise">
+        <div class="ph-l">
+          <div class="eyebrow">Overview · Thursday, 7 July 2026</div>
+          <h1 class="h-title vina">What needs you today</h1>
+          <p class="h-sub">Six open items across the two live jobs and the NSW tender. Work top-down — the flagged sign-off and two overdue tasks come first.</p>
+        </div>
+        <div class="ph-r">
+          <span class="sample-note"><span class="cd"></span>Sample data · illustrative</span>
+          <span class="chip red"><span class="cd"></span>6 open items</span>
+        </div>
+      </div>
+
+      <div class="p2-grid">
+        <!-- LEFT: worklist stream -->
+        <div class="wl-col">
+
+          <div class="wl-head"><span class="t">Needs you now</span><span class="ln"></span><span class="c">3 items</span></div>
+
+          <div class="wl-item crit rise" style="animation-delay:.03s">
+            <div class="wl-ic crit"><svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg></div>
+            <div class="wl-bd">
+              <div class="wl-top"><span class="chip red"><span class="cd"></span>Flagged site issue</span><span class="wl-code">LSC-2026-014 · QLD</span></div>
+              <div class="wl-ttl">Store layout sign-off pending from tenant</div>
+              <div class="wl-desc">Holding shopfront joinery on the Fashion retail fitout until the signed layout returns. Each day slips the joinery install and the handover window.</div>
+              <div class="wl-act">Chase sign-off today <span class="arw">→</span></div>
+            </div>
+          </div>
+
+          <div class="wl-item crit rise" style="animation-delay:.06s">
+            <div class="wl-check"></div>
+            <div class="wl-bd">
+              <div class="wl-top"><span class="wl-code">LSC-2026-014 · In progress</span></div>
+              <div class="wl-ttl">Chase store layout sign-off</div>
+              <div class="wl-desc">Due 2 Jul — <b style="color:var(--red)">5 days overdue</b></div>
+            </div>
+            <div class="wl-right"><span class="pill-sm pill-red">High</span></div>
+          </div>
+
+          <div class="wl-item crit rise" style="animation-delay:.09s">
+            <div class="wl-check"></div>
+            <div class="wl-bd">
+              <div class="wl-top"><span class="wl-code">LSC-2026-018 · To do</span></div>
+              <div class="wl-ttl">Send tender RFQs to NSW trades</div>
+              <div class="wl-desc">Due 4 Jul — <b style="color:var(--red)">3 days overdue</b> · Cosmetics flagship tender</div>
+            </div>
+            <div class="wl-right"><span class="pill-sm pill-red">High</span></div>
+          </div>
+
+          <div class="wl-head"><span class="t">Chasing money &amp; certs</span><span class="ln"></span><span class="c">3 items</span></div>
+
+          <div class="wl-item money rise" style="animation-delay:.12s">
+            <div class="wl-ic money"><svg viewBox="0 0 24 24"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            <div class="wl-bd">
+              <div class="wl-top"><span class="wl-code">LSC-2026-009 · VIC QSR closeout</span></div>
+              <div class="wl-ttl">Deposit / retention release outstanding</div>
+              <div class="wl-desc">Release requested from centre management — awaiting payment on the completed QSR fitout.</div>
+              <div class="wl-act">Follow up with centre accounts <span class="arw">→</span></div>
+            </div>
+            <div class="wl-right"><span class="wl-amt">$18,250</span><span class="pill-sm pill-ink">Requested</span></div>
+          </div>
+
+          <div class="wl-item warn rise" style="animation-delay:.15s">
+            <div class="wl-check"></div>
+            <div class="wl-bd">
+              <div class="wl-top"><span class="wl-code">LSC-2026-009 · Closeout certs</span></div>
+              <div class="wl-ttl">Mechanical / AC commissioning certificate</div>
+              <div class="wl-desc">Missing — chasing from mechanical trade to complete the closeout pack.</div>
+            </div>
+            <div class="wl-right"><span class="pill-sm pill-amber">Missing</span></div>
+          </div>
+
+          <div class="wl-item warn rise" style="animation-delay:.18s">
+            <div class="wl-check"></div>
+            <div class="wl-bd">
+              <div class="wl-top"><span class="wl-code">LSC-2026-009 · Closeout certs</span></div>
+              <div class="wl-ttl">Waterproofing certificate</div>
+              <div class="wl-desc">Missing — required before final handover sign-off.</div>
+            </div>
+            <div class="wl-right"><span class="pill-sm pill-amber">Missing</span></div>
+          </div>
+
+          <div class="wl-head"><span class="t">Latest activity</span><span class="ln"></span><span class="c">Last 48h</span></div>
+          <div class="wl-feedcard rise" style="animation-delay:.20s">
+            <div class="wl-feed">
+              <div class="fi"><span class="mk lime"></span><div style="min-width:0"><div class="tx">RFQ pack sent to 6 NSW trades</div><div class="cx">Tender · LSC-2026-018</div></div><span class="tm">2h ago</span></div>
+              <div class="fi"><span class="mk"></span><div style="min-width:0"><div class="tx">Insurance COC received — glazing subcontractor</div><div class="cx">Subcontractor compliance</div></div><span class="tm">5h ago</span></div>
+              <div class="fi"><span class="mk"></span><div style="min-width:0"><div class="tx">Fire Safety Certificate drafted for signer</div><div class="cx">QSR closeout · LSC-2026-009</div></div><span class="tm">Yesterday</span></div>
+              <div class="fi"><span class="mk"></span><div style="min-width:0"><div class="tx">PO #LSC-014-07 issued — carpentry &amp; joinery</div><div class="cx">On site · LSC-2026-014</div></div><span class="tm">Yesterday</span></div>
+              <div class="fi"><span class="mk"></span><div style="min-width:0"><div class="tx">Site induction completed — 2 operatives</div><div class="cx">On site · LSC-2026-014</div></div><span class="tm">2 days ago</span></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT: numbers rail -->
+        <div class="rail-col">
+          <div class="card card-p rise" style="animation-delay:.05s">
+            <div class="card-h"><h3>Snapshot</h3><span class="chip on-track"><span class="cd"></span>On track</span></div>
+            <div class="rows rail">
+              <div class="ri"><span class="rl">Contract value · on site</span><span class="rv">$845<small>k</small></span></div>
+              <div class="ri"><span class="rl">Blended forecast margin</span><span class="rv-lime">18.1%</span></div>
+              <div class="ri"><span class="rl">Tender pipeline</span><span class="rv">$520<small>k</small></span></div>
+              <div class="ri"><span class="rl">Active jobs</span><span class="rv">2</span></div>
+              <div class="ri"><span class="rl">Docs expiring ≤30d</span><span class="rv red">4</span></div>
+              <div class="ri"><span class="rl">Missing certs</span><span class="rv warn">2</span></div>
+              <div class="ri"><span class="rl">Deposits outstanding</span><span class="rv">$18,250</span></div>
+            </div>
+          </div>
+
+          <div class="card card-p rise" style="animation-delay:.08s">
+            <div class="card-h"><h3>Subbie compliance</h3><span class="chip red"><span class="cd"></span>4 flagged</span></div>
+            <div class="rows cmp">
+              <div class="row"><span class="dot-lg dot-red"></span><div style="min-width:0"><div class="tr">Steel &amp; Metalwork</div><div class="nt">Insurance lapsed</div></div><div class="days"><div class="n red">19</div><div class="u">d over</div></div></div>
+              <div class="row"><span class="dot-lg dot-red"></span><div style="min-width:0"><div class="tr">Electrical</div><div class="nt">Insurance lapsed</div></div><div class="days"><div class="n red">12</div><div class="u">d over</div></div></div>
+              <div class="row"><span class="dot-lg dot-red"></span><div style="min-width:0"><div class="tr">Mechanical &amp; HVAC</div><div class="nt">Licence lapsed</div></div><div class="days"><div class="n red">12</div><div class="u">d over</div></div></div>
+              <div class="row"><span class="dot-lg dot-amber"></span><div style="min-width:0"><div class="tr">Fire Services</div><div class="nt">Insurance due</div></div><div class="days"><div class="n amber">4</div><div class="u">d left</div></div></div>
+            </div>
+            <div class="cmp-foot"><span class="dot-lg dot-green"></span>4 of 8 trades fully compliant</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="foot">
+        <span class="sample"><span class="cd"></span>All figures are illustrative sample data — not actual client records.</span>
+        <span>LSC Fitouts × True Voice AI · preview · sample data · <b>AUD</b></span>
+      </footer>
+    </main>
+  </div>
+<script>
+/* ============================================================
+   LSC OPS — shared sample dataset (identical across P1–P4)
+   Today 2026-07-07 · AUD · illustrative sample data only (no real names)
+   ============================================================ */
+const LSC = {
+  today: "2026-07-07",
+  todayLong: "Thursday, 7 July 2026",
+  jobs: [
+    { code:"LSC-2026-014", name:"Fashion retail fitout",  desc:"QLD metro centre", state:"QLD",
+      status:"On site", stage:"won", contract:480000, costToDate:206300, forecast:392000, margin:18.3,
+      health:"green", pct:62, next:"Chase store layout sign-off from tenant",
+      costs:[["Materials",48000],["Electrical / data",54000],["Carpentry / joinery",92000],["Plant hire",8200],["Permits",4100]] },
+    { code:"LSC-2026-009", name:"QSR (fast-food) fitout", desc:"VIC city centre",  state:"VIC",
+      status:"Closeout", stage:"closeout", contract:365000, costToDate:252000, forecast:300000, margin:17.8,
+      health:"green", pct:88, next:"Book final inspection with certifier",
+      costs:[["Labour",31000],["Mechanical",86000],["Tiling",61000],["Kitchen materials",74000]] },
+    { code:"LSC-2026-018", name:"Cosmetics flagship fitout", desc:"NSW metro centre", state:"NSW",
+      status:"Tender", stage:"tender", contract:520000, costToDate:0, forecast:0, margin:null,
+      health:"pipeline", pct:15, next:"Send tender RFQs to NSW trades", est:true }
+  ],
+  portfolio: {
+    onSiteValue:845000,        // contracted on site + closeout
+    pipelineValue:520000,      // tender
+    totalValue:1365000,
+    blendedMargin:18.1,        // blended across the two contracted jobs
+    activeJobs:2,              // in delivery (on site + closeout); tender tracked as pipeline
+    depositsOutstanding:18250, // retention on QSR closeout — release requested
+    docsExpiring30d:4,         // 3 lapsed + 1 due in 4 days
+    missingCerts:2
+  },
+  costByCategory:[             // portfolio
+    ["Subcontractor",293000],
+    ["Materials",122000],
+    ["Labour",31000],
+    ["Plant hire",8200],
+    ["Permits",4100]
+  ],
+  jobsByState:[ ["QLD",480000], ["VIC",365000], ["NSW",520000] ],
+  jobsByStatus:[ ["On site",1], ["Closeout",1], ["Tender",1] ],
+  subbies:[
+    { trade:"Steel & Metalwork",       ins:"2026-06-18", lic:"2027-03-01", status:"red",   note:"Insurance expired 19d ago",  days:-19 },
+    { trade:"Glazing",                 ins:"2027-03-15", lic:"2027-06-01", status:"green", note:"Compliant",                  days:251 },
+    { trade:"Mechanical & HVAC",       ins:"2026-08-15", lic:"2026-06-25", status:"red",   note:"Licence expired 12d ago",    days:-12 },
+    { trade:"Plumbing & Hydraulics",   ins:"2026-12-01", lic:"2027-01-10", status:"green", note:"Compliant",                  days:147 },
+    { trade:"Fire Services",           ins:"2026-07-11", lic:"2027-05-30", status:"amber", note:"Insurance expires in 4 days",days:4 },
+    { trade:"Carpentry & Joinery",     ins:"2027-02-01", lic:"2026-11-20", status:"green", note:"Compliant",                  days:136 },
+    { trade:"Electrical",              ins:"2026-06-25", lic:"2026-07-11", status:"red",   note:"Insurance expired 12d ago",  days:-12 },
+    { trade:"Steel & Metalwork (2)",   ins:"2026-09-30", lic:"2026-12-15", status:"green", note:"Compliant",                  days:85 }
+  ],
+  compliance:{ total:8, clear:4, red:3, amber:1 },
+  tasks:[
+    { t:"Chase store layout sign-off",        pri:"high",   state:"in_progress", due:"2026-07-02", overdue:true,  job:"LSC-2026-014" },
+    { t:"Send tender RFQs to NSW trades",      pri:"high",   state:"todo",        due:"2026-07-04", overdue:true,  job:"LSC-2026-018" },
+    { t:"Book final inspection with certifier",pri:"medium", state:"todo",        due:"2026-07-08", overdue:false, job:"LSC-2026-009" },
+    { t:"Close out defects list",              pri:"medium", state:"done",        due:"2026-07-01", overdue:false, job:"LSC-2026-009" }
+  ],
+  tasksDueThisWeek:3,
+  certificates:[
+    { c:"Electrical Certificate of Compliance", status:"received" },
+    { c:"Fire services certificate",            status:"received" },
+    { c:"Mechanical / AC commissioning cert",   status:"missing"  },
+    { c:"Waterproofing certificate",            status:"missing"  }
+  ],
+  siteUpdates:[
+    { flag:true,  job:"QLD fashion job", type:"delay",  txt:"Store layout sign-off pending from tenant; holding shopfront joinery" },
+    { flag:false, job:"QLD fashion job", type:"access", txt:"After-hours access approved for ceiling grid works" },
+    { flag:false, job:"QLD fashion job", type:"logistics", txt:"Centre loading dock double-booked Fri; rescheduling deliveries" },
+    { flag:false, job:"VIC QSR job",     type:"progress", txt:"Final defects list cleared with centre management" },
+    { flag:false, job:"VIC QSR job",     type:"progress", txt:"Grease-trap commissioning booked Tuesday" }
+  ],
+  activity:[
+    { txt:"RFQ pack sent to 6 NSW trades", ctx:"Tender · LSC-2026-018", t:"2h ago" },
+    { txt:"Insurance COC received — glazing", ctx:"Subcontractor compliance", t:"5h ago" },
+    { txt:"Fire Safety Certificate drafted for signer", ctx:"QSR closeout · LSC-2026-009", t:"Yesterday" },
+    { txt:"PO #LSC-014-07 issued — carpentry & joinery", ctx:"On site · LSC-2026-014", t:"Yesterday" },
+    { txt:"Site induction completed — 2 operatives", ctx:"On site · LSC-2026-014", t:"2 days ago" },
+    { txt:"Deposit release requested", ctx:"QSR closeout · LSC-2026-009", t:"2 days ago" }
+  ]
+};
+// AUD money formatter
+function money(n,dec){ if(n==null) return "—";
+  return "$"+Number(n).toLocaleString('en-AU',{minimumFractionDigits:dec||0,maximumFractionDigits:dec||0}); }
+function moneyK(n){ if(n==null) return "—";
+  if(Math.abs(n)>=1000) return "$"+(n/1000).toLocaleString('en-AU',{maximumFractionDigits:1})+"k";
+  return "$"+n; }
+</script>
+
+<script>
+  // mobile nav toggle
+  (function(){
+    var h=document.getElementById('hamb');
+    if(h){ h.addEventListener('click',function(){document.body.classList.toggle('nav-open');}); }
+    document.querySelectorAll('[data-close]').forEach(function(el){
+      el.addEventListener('click',function(){document.body.classList.remove('nav-open');});
+    });
+    document.querySelectorAll('.nav-lnk').forEach(function(a){
+      a.addEventListener('click',function(e){e.preventDefault();document.body.classList.remove('nav-open');});
+    });
+  })();
+</script>
+</body>
+</html>
